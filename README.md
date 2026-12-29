@@ -26,10 +26,12 @@ npm run dev
 | Office addresses and social media links | `offices` and `social` in `src/data/content.ts` |
 | Colours, fonts, corners | `src/index.css` |
 | The homepage | `src/pages/Home.tsx` |
+| The "Get started" flow: its choices, and its page | `src/data/start.ts`, `src/pages/GetStarted.tsx` |
 | The navbar and country menu | `src/components/NavBar.tsx` |
 | The country pages at `/usa`, `/uk` and so on, plain for now | `CountryHome` in `src/pages/Learn.tsx` |
 | Programmes, mentors, countries, booking | `src/pages/Learn.tsx` |
 | Every other page | `src/pages/Company.tsx` |
+| The opening sections of How it works, Programmes, LEAP and Parents | `src/components/heroes.tsx` |
 | Animation | `src/components/motion.ts` |
 | The report with smiling blocks | `src/components/Report.tsx` |
 

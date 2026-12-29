@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { articles, leap, stories, type Tone } from "../data/content";
 import { BookingForm } from "../components/BookingForm";
 import { ClassPicture } from "../components/ClassPicture";
+import { AnswersHero, LoopHero, PatternHero } from "../components/heroes";
 import { Quiz } from "../components/Quiz";
 import { Report } from "../components/Report";
 import { Faqs, Hello, Meta, PageHero, Questions, Steps } from "../components/sections";
@@ -12,7 +13,7 @@ export function HowItWorks() {
   return (
     <>
       <Meta title="How it works" about="From a free demo to a starting assessment, a personal plan, live one-to-one classes and a clear progress report." />
-      <PageHero on="gold" title="Measure. Improve. Succeed. Repeat." lead="It is our tagline, and it is also exactly how we teach." art={<Crowd className="lg:justify-end" blocks={[["blue", 140], ["violet", 220], ["coral", 290], ["green", 370]]} />}><Button to="/book" look="navy">Book a free demo</Button></PageHero>
+      <LoopHero />
       <section className="band"><div className="wrap relative">
         <h2 className="mb-[clamp(2.5rem,6vw,6rem)] max-w-[11em]">Five steps, then round again</h2>
         <ol className="grid gap-6">{path.map(([h, p, t], i) => <li key={h} data-pop style={{ ["--i" as string]: i }} className={`${tone[t]} grid grid-cols-[4.5rem_1fr] items-center gap-6 p-[clamp(1.25rem,2.6vw,2.5rem)] odd:qa-16 even:qb-16 sm:grid-cols-[7rem_1fr] sm:gap-10 lg:ml-[calc(var(--i)*7%)] lg:w-[72%]`}><Face on={t} mood={i * 24} className="w-full" /><div><h3 className="text-[clamp(1.625rem,3vw,2.75rem)]">{h}</h3><p className="mt-2">{p}</p></div></li>)}</ol></div></section>
@@ -25,7 +26,7 @@ export function Leap() {
   return (
     <>
       <Meta title="LEAP and AI-powered learning" about="LEAP is TridaPro’s learning platform. AI spots the patterns in practice and tests, and the mentor decides what they mean." />
-      <PageHero on="violet" title="AI finds the pattern. Your mentor finds the reason." lead="LEAP is our learning platform. It keeps classes, practice, tests and reports in one place." art={<Crowd className="lg:justify-end" blocks={[["gold", 190], ["blue", 300], ["coral", 230], ["green", 350]]} />}><Button to="/book">Book a free demo</Button></PageHero>
+      <PatternHero />
       <section className="band"><div className="wrap"><h2 className="mb-[clamp(2.25rem,5vw,4.5rem)] max-w-[12em]">One place for everything that happens</h2><ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">{leap.map(([a, b, t], i) => <li key={a} data-pop className={`${tone[t]} flex min-h-64 flex-col p-[clamp(1.5rem,2.4vw,2.25rem)] odd:qa-14 even:qb-14 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "sm:col-span-2" : ""}`}><Face on={t} mood={i * 22 + 8} className="w-20" /><h3 className="mt-auto pt-8">{a}</h3><p className="mt-2">{b}</p></li>)}</ul></div></section>
       <section className="band bg-gold"><div className="wrap"><h2 className="mb-5">Try three questions</h2><p className="lead mb-10">A right answer grows a block. A wrong one gets a hint, never a red cross.</p><Quiz /></div></section>
       <section className="band"><div className="wrap grid gap-5 md:grid-cols-2"><div className="qa-16 bg-mist p-[clamp(1.75rem,4vw,3.5rem)]"><h2 className="mb-7 text-[clamp(1.75rem,3.2vw,3rem)]">What AI does</h2><ul className="grid gap-3 text-lg"><li>Sorts answers by topic and skill</li><li>Points out mistakes that keep coming back</li><li>Suggests practice at the right level</li></ul></div><div className="qb-16 bg-navy p-[clamp(1.75rem,4vw,3.5rem)] text-white"><h2 className="mb-7 text-[clamp(1.75rem,3.2vw,3rem)]">What people do</h2><ul className="grid gap-3 text-lg"><li>Teach every class, live</li><li>Work out why a mistake happens</li><li>Decide what comes next, and tell you</li></ul></div></div></section>
@@ -38,7 +39,7 @@ export function Parents() {
   return (
     <>
       <Meta title="For parents" about="You will always know where your child stands and what comes next. See the report, the questions parents ask, and what families say." />
-      <PageHero on="coral" title="You will never be left guessing" lead="School tells you at the end of term. We tell you while there is still time to act." art={<Crowd className="lg:justify-end" blocks={[["violet", 330], ["gold", 200], ["blue", 280]]} />}><Button to="/book" look="navy">Book a free demo</Button><Button to="/stories" look="line">Read family stories</Button></PageHero>
+      <AnswersHero />
       <section className="band"><div className="wrap grid gap-[clamp(2rem,6vw,6rem)] lg:grid-cols-2"><div className="self-center"><h2>This is what you would see</h2><p className="lead mt-6">The finding comes first, in plain words. The scores are underneath if you want them.</p></div><Report /></div></section>
       <section className="band bg-mist pb-0"><div className="wrap"><h2 className="mb-[clamp(2.25rem,5vw,4.5rem)] max-w-[12em]">Three ways to help at home</h2><Steps steps={[["Ask what was fun", "It opens a better conversation than asking for a score."], ["Let them teach you", "Explaining an idea is the best test of knowing it."], ["Praise the climb", "Notice the topic that moved, even when it is still low."]]} tones={["violet", "gold", "blue"]} /></div></section>
       <Faqs /><Hello on="violet" title="Bring your questions" />

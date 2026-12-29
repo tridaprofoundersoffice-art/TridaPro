@@ -3,7 +3,9 @@ import { Link, useLocation, useParams } from "react-router";
 import { countries, programmes, stories, type Country, type Tone } from "../data/content";
 import { BookingForm } from "../components/BookingForm";
 import { ClassPicture } from "../components/ClassPicture";
+import { RollHero } from "../components/heroes";
 import { CountryGrid, Hello, Meta, PageHero, Steps } from "../components/sections";
+import { Ticket } from "../components/Ticket";
 import { Button, Crowd, Face, Symbol, button, hex, tone } from "../components/ui";
 import { NotFound } from "./Company";
 
@@ -13,7 +15,7 @@ export function Programmes() {
   return (
     <>
       <Meta title="Programmes" about="Curriculum Learning, Test Preparation, International Olympiads and Skill Development. Every class is live and one-to-one." />
-      <section className="wrap pt-14 pb-12 lg:pt-20 lg:pb-16"><h1 className="max-w-[9em]">Four programmes, one mentor at a time</h1><p className="lead mt-6">A child can start in one and grow into another. The way of working stays the same.</p></section>
+      <RollHero />
       <ul className="grid lg:grid-cols-2">{programmes.map((p) => (
         <li key={p.slug}><Link to={`/programmes/${p.slug}`} className={`${tone[p.tone]} group grid h-full gap-8 p-[clamp(1.5rem,4vw,3.5rem)] sm:grid-cols-[1.4fr_1fr] lg:min-h-[33rem]`}>
           <span className="flex flex-col gap-4"><span className="font-display text-[clamp(2rem,3.9vw,3.75rem)] leading-none font-extrabold tracking-[-0.04em]">{p.name}</span><span className="max-w-[24em]">{p.line}</span><span className="mt-auto pt-4 text-lg font-semibold">{p.items.map((x) => x[0]).join(", ")}</span></span>
@@ -98,7 +100,7 @@ export function Book() {
     <>
       <Meta title="Book a free demo" about="Book one free live class. You leave with a real finding about your child." />
       <section className="wrap pt-14 pb-[clamp(5rem,10vw,9rem)] lg:pt-20"><h1>Book a free demo</h1><p className="lead mt-6 mb-12">One live class with a mentor. Afterwards we tell you what went well and where we would start.</p>
-        <BookingForm topic="demo" submit="Book a free demo" start={{ programme: prog?.name ?? "", country: c?.name ?? "", message: params.get("note") ?? "" }} fields={[
+        <BookingForm topic="demo" submit="Book a free demo" aside={(v, done) => <Ticket title="One free class" done={done} flag={countries.find((x) => x.name === v.country)?.slug} rows={[["For the family of", v.name ?? ""], ["Grade or year", v.grade ?? ""], ["Country", v.country ?? ""], ["Programme", v.programme ?? ""]]} />} start={{ programme: prog?.name ?? "", country: c?.name ?? "", message: params.get("note") ?? "" }} fields={[
           { name: "name", label: "Your name", auto: "name", error: "Enter your name." }, { name: "email", label: "Email address", type: "email", auto: "email" },
           { name: "phone", label: "Phone or WhatsApp number", type: "tel", auto: "tel", optional: true }, { name: "country", label: "Country", type: "select", options: [...countries.map((x) => x.name), "Another country"], error: "Choose a country." },
           { name: "grade", label: "Child’s grade or year", error: "Enter the grade or year." }, { name: "programme", label: "Programme", type: "select", options: [...programmes.map((x) => x.name), "Not sure yet"], error: "Choose a programme, or “Not sure yet”." },

@@ -43,13 +43,16 @@
 /* The logo's corners: two soft, two sharp. Neighbours swap sides. */
 @utility qa-* { border-radius: 0 calc(--value(integer) * 0.25rem) 0 calc(--value(integer) * 0.25rem); }
 @utility qb-* { border-radius: calc(--value(integer) * 0.25rem) 0 calc(--value(integer) * 0.25rem) 0; }
-@utility swap { transition: border-radius 0.5s var(--ease-pop); }
+@utility swap { transition: border-radius 0.5s var(--ease-pop), box-shadow 0.3s; }
 @utility tint { background: color-mix(in srgb, currentColor 14%, transparent); }
 
+@keyframes hop { from { transform: translateY(45%) scaleY(0.7); opacity: 0; } }
+@keyframes roll { to { transform: translateX(-50%); } }
+
 /* The navbar floats over the first section, so that section's colour runs to the top of the page. */
-#main { margin-top: -4.75rem; }
-#main > :first-child { border-top: 4.75rem solid transparent; }
-@media (width >= 40rem) { #main { margin-top: -5.75rem; } #main > :first-child { border-top-width: 5.75rem; } }
+#main { margin-top: -4.5rem; }
+#main > :first-child { border-top: 4.5rem solid transparent; }
+@media (width >= 40rem) { #main { margin-top: -5.25rem; } #main > :first-child { border-top-width: 5.25rem; } }
 
 /* In-page links always show which part you are reading. */
 .prose p + p, .prose h2 + p, .prose p + h2 { margin-top: 1.25rem; }

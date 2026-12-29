@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
+import { GetStarted } from "./pages/GetStarted";
 import * as Learn from "./pages/Learn";
 import * as Company from "./pages/Company";
 import { countries } from "./data/content";
@@ -36,6 +37,7 @@ const routes = (
       <Route path="become-a-mentor" element={<Company.BecomeMentor />} />
       <Route path="resources" element={<Company.Resources />} />
       <Route path="resources/:slug" element={<Company.ArticlePage />} />
+      <Route path="get-started" element={<GetStarted />} />
       <Route path="book" element={<Learn.Book />} />
       <Route path="*" element={<Company.NotFound />} />
     </Route>

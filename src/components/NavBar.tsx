@@ -54,7 +54,7 @@ export function CountryMenu() {
         <span className="sr-only sm:not-sr-only">{here ? here.name : "Country"}</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}><path d="M2 4L6 8L10 4" /></svg>
       </button>
-      <nav id="country-menu" aria-label="Countries" className={`qb-7 absolute top-full right-0 mt-5 w-60 origin-top-right bg-navy p-3 text-white transition-[transform,opacity,visibility] duration-300 ease-pop ${open ? "" : "invisible -translate-y-2 scale-90 opacity-0"}`}>
+      <nav id="country-menu" aria-label="Countries" className={`qb-7 absolute top-full right-0 mt-4 max-h-[calc(100dvh-6.5rem)] w-60 origin-top-right overflow-y-auto bg-navy p-3 text-white transition-[transform,opacity,visibility] duration-300 ease-pop ${open ? "" : "invisible -translate-y-2 scale-90 opacity-0"}`}>
         <p className="px-3 pt-3 pb-2 font-display text-lg font-bold">Countries</p>
         <ul>{countries.map((c) => <li key={c.slug}><Link to={`/${c.slug}`} aria-current={here === c ? "page" : undefined} onClick={() => setOpen(false)} className="flex min-h-11.5 items-center gap-3.5 rounded-[12px] px-3 text-[1.0625rem] font-medium transition-colors hover:bg-white/12 aria-[current=page]:bg-gold aria-[current=page]:text-navy"><Flag of={c.slug} className="w-8 rounded-[5px]" />{c.name}</Link></li>)}</ul>
       </nav>

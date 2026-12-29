@@ -14,11 +14,12 @@ function finding(v: number[]) {
   return `${top.n} is secure. ${low.n} is next.`;
 }
 
-/** The sample report. Drag a block, or focus it and use the arrow keys. */
+/** The sample report. Drag a face, tap a column, or focus it and use the arrow keys. */
 export function Report() {
   const [vals, setVals] = useState(topics.map((t) => t[2]));
   const demo = useRef<gsap.core.Timeline | null>(null);
-  const held = useRef<number | null>(null);
+  const held = useRef<{ id: number; from: number } | null>(null);
+  const dragged = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const put = (i: number, v: number) => setVals((a) => a.map((x, j) => (j === i ? Math.max(0, Math.min(100, Math.round(v))) : x)));
   const stop = () => { demo.current?.kill(); demo.current = null; };
@@ -32,7 +33,18 @@ export function Report() {
     return () => { stop(); rise.revert(); };
   }, []);
 
-  const at = (i: number, e: React.PointerEvent<HTMLElement>) => { const r = e.currentTarget.getBoundingClientRect(); put(i, ((r.bottom - e.clientY) / r.height) * 100); };
+  const at = (i: number, e: React.MouseEvent<HTMLElement>) => { const r = e.currentTarget.getBoundingClientRect(); put(i, ((r.bottom - e.clientY + (held.current?.from ?? 0)) / r.height) * 100); };
+  // With a finger only the face can be dragged, so a swipe anywhere else still scrolls the page. A tap sets the height.
+  const grab = (i: number, e: React.PointerEvent<HTMLElement>) => {
+    const face = (e.target as Element).closest("[data-grip]");
+    dragged.current = false;
+    if (e.pointerType !== "mouse" && !face) return;
+    stop();
+    dragged.current = true;
+    held.current = { id: e.pointerId, from: face ? e.clientY - e.currentTarget.firstElementChild!.getBoundingClientRect().top : 0 };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    at(i, e);
+  };
   const drop = (e: React.PointerEvent<HTMLElement>) => {
     if (held.current === null) return;
     held.current = null;
@@ -45,18 +57,18 @@ export function Report() {
       <div ref={box} className="mt-5 grid h-[clamp(18.75rem,42svh,28.75rem)] grid-cols-5 items-end gap-[clamp(0.375rem,0.8vw,0.875rem)] lg:h-auto lg:flex-1">
         {topics.map(([n, t], i) => (
           <div key={n} role="slider" tabIndex={0} aria-label={n} aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={vals[i]} aria-valuetext={`${vals[i]}%`}
-            className="flex h-full cursor-ns-resize touch-none items-end select-none"
-            onPointerDown={(e) => { stop(); held.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); at(i, e); }}
-            onPointerMove={(e) => { if (held.current === e.pointerId) at(i, e); }} onPointerUp={drop} onPointerCancel={drop}
+            className="flex h-full cursor-ns-resize touch-pan-y items-end select-none"
+            onPointerDown={(e) => grab(i, e)} onClick={(e) => { if (!dragged.current) { stop(); at(i, e); } }}
+            onPointerMove={(e) => { if (held.current?.id === e.pointerId) at(i, e); }} onPointerUp={drop} onPointerCancel={drop}
             onKeyDown={(e) => { const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); stop(); put(i, vals[i] + d); } }}>
             <div data-blk style={{ height: `${vals[i]}%` }} className={`${tone[t]} flex min-h-24 w-full flex-col items-center justify-between px-1 py-3.5 ${i % 2 ? "rounded-tl-[clamp(1.5rem,3.4vw,3.5rem)]" : "rounded-tr-[clamp(1.5rem,3.4vw,3.5rem)]"}`}>
-              <Face on={t} mood={vals[i]} className="mt-1 w-[min(78%,6.875rem)]" /><b className="font-display text-[clamp(1.125rem,2vw,2rem)] leading-none font-extrabold tracking-tight">{vals[i]}%</b>
+              <div data-grip className="-mt-3.5 flex w-full touch-none justify-center pt-4.5 pb-3"><Face on={t} mood={vals[i]} className="w-[min(78%,6.875rem)]" /></div><b className="font-display text-[clamp(1.125rem,2vw,2rem)] leading-none font-extrabold tracking-tight">{vals[i]}%</b>
             </div>
           </div>
         ))}
       </div>
-      <div aria-hidden="true" className="grid grid-cols-5 gap-1 border-t-4 border-navy pt-3 pb-2.5 text-center text-[clamp(0.6875rem,1.1vw,1rem)] font-semibold tracking-[-0.03em] sm:tracking-normal">{topics.map(([n]) => <span key={n}>{n}</span>)}</div>
-      <p className="pb-6 text-[0.9375rem] text-slate">Sample report. Drag a block up or down.</p>
+      <div aria-hidden="true" className="grid grid-cols-5 gap-1 border-t-4 border-navy pt-3 pb-2.5 text-center text-[clamp(0.6875rem,1.1vw,1rem)] font-semibold tracking-[-0.03em] max-[23rem]:text-[0.5625rem] sm:tracking-normal">{topics.map(([n]) => <span key={n}>{n}</span>)}</div>
+      <p className="pb-6 text-[0.9375rem] text-slate">Sample report. Drag a face up or down.</p>
     </div>
   );
 }

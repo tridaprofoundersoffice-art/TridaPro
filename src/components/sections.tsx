@@ -22,13 +22,27 @@ export function PageHero({ on, title, lead, children, art }: { on: Tone; title: 
 
 const Gauge = () => <svg viewBox="0 0 300 190" aria-hidden="true" className="w-full overflow-visible"><path d="M20 180A130 130 0 0 1 280 180H224A74 74 0 0 0 76 180Z" fill="#fff" opacity=".25" /><path d="M20 180A130 130 0 0 1 188 56L170 109A74 74 0 0 0 76 180Z" fill={hex.gold} /><g data-needle><path d="M142 180L158 70L166 180Z" fill="#fff" /><circle cx="154" cy="180" r="17" fill="#fff" /></g></svg>;
 const Bars = () => <svg viewBox="0 0 300 190" aria-hidden="true" className="w-full overflow-visible"><g data-grow><path d="M20 190V150H92V190Z" fill="#fff" /><path d="M104 190V104H176V190Z" fill={hex.coral} /><path d="M188 190V20H224A36 36 0 0 1 260 56V190Z" fill={hex.navy} /></g></svg>;
-const Route = () => <svg viewBox="0 0 300 190" aria-hidden="true" className="w-full overflow-visible"><path d="M20 170H120A40 40 0 0 0 160 130V90A40 40 0 0 1 200 50H240" pathLength={1} data-draw fill="none" stroke={hex.navy} strokeWidth="20" strokeLinecap="round" /><path d="M232 50V0H268A24 24 0 0 1 292 24V50Z" fill="#fff" /><circle cx="24" cy="170" r="22" fill={hex.gold} /></svg>;
+const Route = () => <svg viewBox="0 0 300 190" aria-hidden="true" className="w-full overflow-visible"><path d="M20 170H120A40 40 0 0 0 160 130V90A40 40 0 0 1 200 50H240" pathLength={1} data-draw fill="none" stroke={hex.navy} strokeWidth="20" strokeLinecap="round" /><path data-flag d="M232 50V0H268A24 24 0 0 1 292 24V50Z" fill="#fff" /><circle cx="24" cy="170" r="22" fill={hex.gold} /></svg>;
+
+/** Each picture plays again when its card is pointed at or tapped, and the card lifts. */
+function lift(e: React.PointerEvent<HTMLElement>) {
+  if (!moving()) return;
+  const li = e.currentTarget, $ = (s: string) => li.querySelectorAll(s);
+  gsap.to(li, { y: -12, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.5)", overwrite: true });
+  if ($("[data-needle]").length) gsap.fromTo($("[data-needle]"), { rotation: -80, svgOrigin: "154 180" }, { rotation: 0, svgOrigin: "154 180", duration: 1.3, ease: "elastic.out(1,.4)", overwrite: true });
+  if ($("[data-grow]").length) gsap.fromTo($("[data-grow] > *"), { scaleY: 0.15, transformOrigin: "50% 100%" }, { scaleY: 1, transformOrigin: "50% 100%", duration: 0.8, stagger: 0.12, ease: "elastic.out(1,.5)", overwrite: true });
+  if ($("[data-draw]").length) {
+    gsap.fromTo($("[data-draw]"), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", overwrite: true });
+    gsap.fromTo($("[data-flag]"), { rotation: 0, svgOrigin: "232 50" }, { keyframes: { rotation: [0, -16, 12, -7, 0] }, svgOrigin: "232 50", duration: 0.9, delay: 0.7, overwrite: true });
+  }
+}
+const settle = (e: React.PointerEvent<HTMLElement>) => { gsap.to(e.currentTarget, { y: 0, scale: 1, rotation: 0, duration: 0.5, ease: "power3.out", overwrite: true }); };
 
 export function Questions({ bg = "bg-mist" }: { bg?: string }) {
   const q: [Tone, ReactNode, string, string][] = [["blue", <Gauge />, "Where do they stand?", "A starting assessment shows what is secure, topic by topic."], ["gold", <Bars />, "What changed?", "Live classes with one mentor, and the difference they made."], ["green", <Route />, "What is next?", "One named next step, so the coming week has a purpose."]];
   return (
     <section className={`${bg} band`}><div className="wrap"><h2 className="max-w-[12em]">Every report answers three questions</h2>
-      <ul className="mt-[clamp(2.25rem,5vw,4.5rem)] grid gap-5 lg:grid-cols-3">{q.map(([t, art, h, p]) => <li key={h} data-pop className={`${tone[t]} grid items-center gap-x-8 gap-y-3 p-[clamp(1.5rem,2.6vw,2.5rem)] odd:qa-18 even:qb-18 sm:grid-cols-[1fr_1.4fr] lg:flex lg:min-h-[min(38vw,28.75rem)] lg:flex-col lg:items-stretch`}><div className="max-sm:w-4/5 sm:row-span-2 lg:mb-auto">{art}</div><h3 className="self-end text-[clamp(1.625rem,2.5vw,2.375rem)] max-sm:self-auto lg:self-auto">{h}</h3><p className="self-start">{p}</p></li>)}</ul>
+      <ul className="mt-[clamp(2.25rem,5vw,4.5rem)] grid gap-5 lg:grid-cols-3">{q.map(([t, art, h, p]) => <li key={h} data-pop onPointerEnter={lift} onPointerLeave={settle} className={`${tone[t]} swap grid items-center gap-x-8 gap-y-3 p-[clamp(1.5rem,2.6vw,2.5rem)] odd:qa-18 even:qb-18 odd:hover:rounded-[4.5rem_0_4.5rem_0] even:hover:rounded-[0_4.5rem_0_4.5rem] hover:shadow-[0_24px_44px_rgb(18_24_42/0.2)] sm:grid-cols-[1fr_1.4fr] lg:flex lg:min-h-[min(38vw,28.75rem)] lg:flex-col lg:items-stretch`}><div className="max-sm:w-4/5 sm:row-span-2 lg:mb-auto">{art}</div><h3 className="self-end text-[clamp(1.625rem,2.5vw,2.375rem)] max-sm:self-auto lg:self-auto">{h}</h3><p className="self-start">{p}</p></li>)}</ul>
     </div></section>
   );
 }
